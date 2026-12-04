@@ -67,6 +67,7 @@ pub struct Offcanvas {
 }
 
 impl Offcanvas {
+    /// An offcanvas with title and body.
     pub fn new(title: impl Into<String>, body: impl Into<String>) -> Self {
         Self {
             title: title.into(),
@@ -75,6 +76,7 @@ impl Offcanvas {
         }
     }
 
+    /// Whether the panel starts visible.
     pub fn open(mut self, open: bool) -> Self {
         self.open = open;
         self
@@ -127,6 +129,7 @@ impl Dropdown {
         self
     }
 
+    /// Whether the menu starts expanded.
     pub fn open(mut self, open: bool) -> Self {
         self.open = open;
         self

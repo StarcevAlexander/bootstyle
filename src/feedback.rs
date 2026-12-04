@@ -46,9 +46,9 @@ impl Render for Alert {
 }
 
 /// A toast notification.
-/// A toast notification.
 #[derive(Clone, Debug)]
 pub struct Toast {
+    /// The toast title.
     title: String,
     body: String,
     time: Option<String>,
@@ -101,6 +101,7 @@ impl Render for Toast {
 /// A loading spinner.
 #[derive(Clone, Debug)]
 pub struct Spinner {
+    /// The theme color.
     color: Color,
     grow: bool,
     small: bool,
@@ -117,6 +118,7 @@ impl Spinner {
         }
     }
 
+    /// Sets the theme color.
     /// Sets the theme color.
     /// Sets the theme color.
     /// Sets the theme color.
@@ -185,6 +187,7 @@ impl Progress {
         }
     }
 
+    /// Sets the theme color.
     pub fn color(mut self, color: Color) -> Self {
         self.color = color;
         self

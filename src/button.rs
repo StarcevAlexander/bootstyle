@@ -64,6 +64,7 @@ impl Button {
     /// Sets the size for all buttons.
     /// Sets the size.
     /// Sets the size.
+    /// Sets the size.
     pub fn size(mut self, size: ButtonSize) -> Self {
         self.size = size;
         self
@@ -126,6 +127,7 @@ impl ButtonGroup {
         self
     }
 
+    /// Sets the size.
     pub fn size(mut self, size: ButtonSize) -> Self {
         self.size = size;
         self

@@ -87,6 +87,7 @@ pub struct NavTabs {
 
 impl NavTabs {
     /// An empty strip.
+    /// Creates the default instance.
     pub fn new() -> Self {
         Self {
             items: Vec::new(),
@@ -136,16 +137,19 @@ impl Render for NavTabs {
     }
 }
 
+/// A breadcrumb trail.
 #[derive(Clone, Debug)]
 pub struct Breadcrumb {
     crumbs: Vec<String>,
 }
 
 impl Breadcrumb {
+    /// Creates the default instance.
     pub fn new() -> Self {
         Self { crumbs: Vec::new() }
     }
 
+    /// Appends a crumb.
     pub fn crumb(mut self, text: impl Into<String>) -> Self {
         self.crumbs.push(text.into());
         self
@@ -178,6 +182,7 @@ impl Render for Breadcrumb {
     }
 }
 
+/// One pagination link.
 #[derive(Clone, Debug)]
 pub struct PageLink {
     text: String,
@@ -185,16 +190,19 @@ pub struct PageLink {
     disabled: bool,
 }
 
+/// A pagination strip of links.
 #[derive(Clone, Debug, Default)]
 pub struct Pagination {
     links: Vec<PageLink>,
 }
 
 impl Pagination {
+    /// Creates the default instance.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Adds a normal page link.
     pub fn page(mut self, text: impl Into<String>) -> Self {
         self.links.push(PageLink {
             text: text.into(),
@@ -204,6 +212,7 @@ impl Pagination {
         self
     }
 
+    /// Adds the active page link.
     pub fn active(mut self, text: impl Into<String>) -> Self {
         self.links.push(PageLink {
             text: text.into(),
@@ -213,6 +222,7 @@ impl Pagination {
         self
     }
 
+    /// Adds a disabled page link.
     pub fn disabled(mut self, text: impl Into<String>) -> Self {
         self.links.push(PageLink {
             text: text.into(),

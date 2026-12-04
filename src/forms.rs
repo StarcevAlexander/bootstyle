@@ -26,6 +26,7 @@ impl Input {
 
     /// Sets the form name.
     /// Sets the form name.
+    /// Sets the form name.
     pub fn name(mut self, name: impl Into<String>) -> Self {
         self.name = name.into();
         self
@@ -48,6 +49,7 @@ impl Input {
     /// Disables the select.
     /// Disables the checkbox.
     /// Disables the switch.
+    /// Disables the control.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
@@ -106,11 +108,13 @@ impl Select {
         }
     }
 
+    /// Sets the form name.
     pub fn name(mut self, name: impl Into<String>) -> Self {
         self.name = name.into();
         self
     }
 
+    /// Disables the control.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
@@ -143,7 +147,6 @@ pub struct Checkbox {
 
 impl Checkbox {
     /// A checkbox with the label.
-    /// A switch with the label.
     pub fn new(label: impl Into<String>) -> Self {
         Self {
             label: label.into(),
@@ -156,16 +159,19 @@ impl Checkbox {
     /// Sets the initial state.
     /// Sets the initial state.
     /// Sets the initial state.
+    /// Sets the initial state.
     pub fn checked(mut self, checked: bool) -> Self {
         self.checked = checked;
         self
     }
 
+    /// Disables the control.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
     }
 
+    /// Lays out inline with others.
     /// Lays out inline with others.
     /// Lays out inline with others.
     pub fn inline(mut self, inline: bool) -> Self {
@@ -201,6 +207,7 @@ pub struct Radio {
 }
 
 impl Radio {
+    /// A radio option in a named group with a value and label.
     pub fn new(
         group: impl Into<String>,
         value: impl Into<String>,
@@ -215,11 +222,13 @@ impl Radio {
         }
     }
 
+    /// Sets the initial state.
     pub fn checked(mut self, checked: bool) -> Self {
         self.checked = checked;
         self
     }
 
+    /// Lays out inline with others.
     pub fn inline(mut self, inline: bool) -> Self {
         self.inline = inline;
         self
@@ -250,6 +259,7 @@ pub struct Switch {
 }
 
 impl Switch {
+    /// A switch with the label.
     pub fn new(label: impl Into<String>) -> Self {
         Self {
             label: label.into(),
@@ -258,11 +268,13 @@ impl Switch {
         }
     }
 
+    /// Sets the initial state.
     pub fn checked(mut self, checked: bool) -> Self {
         self.checked = checked;
         self
     }
 
+    /// Disables the control.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
@@ -301,12 +313,14 @@ impl Range {
     }
 
     /// Sets the value range.
+    /// Sets the value range.
     pub fn range(mut self, min: i64, max: i64) -> Self {
         self.min = min;
         self.max = max;
         self
     }
 
+    /// Sets the initial value.
     /// Sets the initial value.
     pub fn value(mut self, value: i64) -> Self {
         self.value = value;
