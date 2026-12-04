@@ -1,3 +1,4 @@
+/// The full bundled CSS theme.
 pub fn stylesheet() -> String {
     String::from(
         r#"

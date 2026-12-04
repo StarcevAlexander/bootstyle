@@ -1,12 +1,14 @@
 use crate::render::Render;
 
 #[derive(Clone, Debug)]
+/// One link of the navbar.
 pub struct NavbarLink {
     text: String,
     active: bool,
 }
 
 #[derive(Clone, Debug)]
+/// A branded navigation bar.
 pub struct Navbar {
     brand: String,
     links: Vec<NavbarLink>,
@@ -14,6 +16,7 @@ pub struct Navbar {
 }
 
 impl Navbar {
+    /// A navbar with the brand.
     pub fn new(brand: impl Into<String>) -> Self {
         Self {
             brand: brand.into(),
@@ -22,6 +25,7 @@ impl Navbar {
         }
     }
 
+    /// Adds a link.
     pub fn link(mut self, text: impl Into<String>) -> Self {
         self.links.push(NavbarLink {
             text: text.into(),
@@ -30,6 +34,7 @@ impl Navbar {
         self
     }
 
+    /// Adds the active link.
     pub fn active_link(mut self, text: impl Into<String>) -> Self {
         self.links.push(NavbarLink {
             text: text.into(),
@@ -38,6 +43,7 @@ impl Navbar {
         self
     }
 
+    /// Uses the dark navbar theme.
     pub fn dark(mut self, dark: bool) -> Self {
         self.dark = dark;
         self
@@ -72,6 +78,7 @@ impl Render for Navbar {
     }
 }
 
+/// A tab-style navigation strip.
 #[derive(Clone, Debug)]
 pub struct NavTabs {
     items: Vec<(String, bool)>,
@@ -79,6 +86,7 @@ pub struct NavTabs {
 }
 
 impl NavTabs {
+    /// An empty strip.
     pub fn new() -> Self {
         Self {
             items: Vec::new(),
@@ -86,11 +94,13 @@ impl NavTabs {
         }
     }
 
+    /// Appends a tab, optionally active.
     pub fn tab(mut self, text: impl Into<String>, active: bool) -> Self {
         self.items.push((text.into(), active));
         self
     }
 
+    /// Renders tabs as pills.
     pub fn pills(mut self, pills: bool) -> Self {
         self.pills = pills;
         self

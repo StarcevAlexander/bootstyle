@@ -1,6 +1,7 @@
 use crate::render::Render;
 
 #[derive(Clone, Debug, Default)]
+/// A styled data table.
 pub struct Table {
     head: Vec<String>,
     rows: Vec<Vec<String>>,
@@ -11,35 +12,42 @@ pub struct Table {
 }
 
 impl Table {
+    /// An empty table.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Sets the header cells.
     pub fn head(mut self, head: impl IntoIterator<Item = impl Into<String>>) -> Self {
         self.head = head.into_iter().map(Into::into).collect();
         self
     }
 
+    /// Adds a data row.
     pub fn row(mut self, row: impl IntoIterator<Item = impl Into<String>>) -> Self {
         self.rows.push(row.into_iter().map(Into::into).collect());
         self
     }
 
+    /// Enables zebra striping.
     pub fn striped(mut self, striped: bool) -> Self {
         self.striped = striped;
         self
     }
 
+    /// Enables row hover highlight.
     pub fn hover(mut self, hover: bool) -> Self {
         self.hover = hover;
         self
     }
 
+    /// Enables cell borders.
     pub fn bordered(mut self, bordered: bool) -> Self {
         self.bordered = bordered;
         self
     }
 
+    /// Uses the dark theme.
     pub fn dark(mut self, dark: bool) -> Self {
         self.dark = dark;
         self

@@ -1,5 +1,6 @@
 use crate::render::Render;
 
+/// One collapsible section.
 #[derive(Clone, Debug)]
 pub struct AccordionItem {
     title: String,
@@ -7,16 +8,19 @@ pub struct AccordionItem {
 }
 
 #[derive(Clone, Debug, Default)]
+/// A stack of collapsible sections.
 pub struct Accordion {
     items: Vec<AccordionItem>,
     open_first: bool,
 }
 
 impl Accordion {
+    /// An empty accordion.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Appends a section.
     pub fn item(mut self, title: impl Into<String>, body: impl Into<String>) -> Self {
         self.items.push(AccordionItem {
             title: title.into(),
@@ -25,6 +29,7 @@ impl Accordion {
         self
     }
 
+    /// Whether the first section starts expanded.
     pub fn open_first(mut self, open_first: bool) -> Self {
         self.open_first = open_first;
         self

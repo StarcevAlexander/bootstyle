@@ -2,6 +2,7 @@ use crate::color::Color;
 use crate::render::Render;
 
 #[derive(Clone, Debug)]
+/// A colored message banner.
 pub struct Alert {
     text: String,
     color: Color,
@@ -9,6 +10,7 @@ pub struct Alert {
 }
 
 impl Alert {
+    /// An alert with color and text.
     pub fn new(color: Color, text: impl Into<String>) -> Self {
         Self {
             text: text.into(),
@@ -17,6 +19,8 @@ impl Alert {
         }
     }
 
+    /// Adds a close button.
+    /// Adds a close button.
     pub fn dismissible(mut self, dismissible: bool) -> Self {
         self.dismissible = dismissible;
         self
@@ -41,6 +45,8 @@ impl Render for Alert {
     }
 }
 
+/// A toast notification.
+/// A toast notification.
 #[derive(Clone, Debug)]
 pub struct Toast {
     title: String,
@@ -50,6 +56,8 @@ pub struct Toast {
 }
 
 impl Toast {
+    /// A toast with title and body.
+    /// A toast with title and body.
     pub fn new(title: impl Into<String>, body: impl Into<String>) -> Self {
         Self {
             title: title.into(),
@@ -59,11 +67,15 @@ impl Toast {
         }
     }
 
+    /// Sets the timestamp text.
+    /// Sets the timestamp text.
     pub fn time(mut self, time: impl Into<String>) -> Self {
         self.time = Some(time.into());
         self
     }
 
+    /// Whether the toast starts visible.
+    /// Whether the toast starts visible.
     pub fn open(mut self, open: bool) -> Self {
         self.open = open;
         self
@@ -85,6 +97,8 @@ impl Render for Toast {
     }
 }
 
+/// A loading spinner.
+/// A loading spinner.
 #[derive(Clone, Debug)]
 pub struct Spinner {
     color: Color,
@@ -93,6 +107,8 @@ pub struct Spinner {
 }
 
 impl Spinner {
+    /// A primary border spinner.
+    /// A primary border spinner.
     pub fn new() -> Self {
         Self {
             color: Color::Primary,
@@ -101,16 +117,23 @@ impl Spinner {
         }
     }
 
+    /// Sets the theme color.
+    /// Sets the theme color.
+    /// Sets the theme color.
     pub fn color(mut self, color: Color) -> Self {
         self.color = color;
         self
     }
 
+    /// Uses the grow style.
+    /// Uses the grow style.
     pub fn grow(mut self, grow: bool) -> Self {
         self.grow = grow;
         self
     }
 
+    /// Uses the small size.
+    /// Uses the small size.
     pub fn small(mut self, small: bool) -> Self {
         self.small = small;
         self
@@ -143,6 +166,7 @@ impl Render for Spinner {
 }
 
 #[derive(Clone, Debug)]
+/// A progress bar.
 pub struct Progress {
     value: u8,
     color: Color,
@@ -151,6 +175,7 @@ pub struct Progress {
 }
 
 impl Progress {
+    /// A bar at the percentage value.
     pub fn new(value: u8) -> Self {
         Self {
             value: value.clamp(0, 100),
@@ -165,11 +190,13 @@ impl Progress {
         self
     }
 
+    /// Enables striping.
     pub fn striped(mut self, striped: bool) -> Self {
         self.striped = striped;
         self
     }
 
+    /// Animates the stripes.
     pub fn animated(mut self, animated: bool) -> Self {
         self.animated = animated;
         self
@@ -192,6 +219,7 @@ impl Render for Progress {
     }
 }
 
+/// A skeleton loading placeholder.
 #[derive(Clone, Debug)]
 pub struct Placeholder {
     width: u8,
@@ -199,6 +227,7 @@ pub struct Placeholder {
 }
 
 impl Placeholder {
+    /// A placeholder of the width.
     pub fn new(width_percent: u8) -> Self {
         Self {
             width: width_percent.clamp(1, 100),
@@ -206,6 +235,7 @@ impl Placeholder {
         }
     }
 
+    /// Adds a glow animation.
     pub fn glow(mut self, glow: bool) -> Self {
         self.glow = glow;
         self

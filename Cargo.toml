@@ -1,6 +1,6 @@
 [package]
 name = "bootstyle"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "Bootstrap 5 UI components for Rust - typed builders that render framework-agnostic HTML and CSS for axum, actix-web, rocket, SSR and static sites. Zero JavaScript. Forms, tables, navigation, modals."
 license = "MIT OR Apache-2.0"

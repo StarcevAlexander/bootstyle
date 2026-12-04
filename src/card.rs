@@ -1,6 +1,7 @@
 use crate::render::Render;
 
 #[derive(Clone, Debug, Default)]
+/// A bordered content card.
 pub struct Card {
     title: Option<String>,
     subtitle: Option<String>,
@@ -10,30 +11,36 @@ pub struct Card {
 }
 
 impl Card {
+    /// An empty card.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Sets the title.
     pub fn title(mut self, title: impl Into<String>) -> Self {
         self.title = Some(title.into());
         self
     }
 
+    /// Sets the subtitle.
     pub fn subtitle(mut self, subtitle: impl Into<String>) -> Self {
         self.subtitle = Some(subtitle.into());
         self
     }
 
+    /// Sets the body.
     pub fn body(mut self, body: impl Into<String>) -> Self {
         self.body = body.into();
         self
     }
 
+    /// Sets the header.
     pub fn header(mut self, header: impl Into<String>) -> Self {
         self.header = Some(header.into());
         self
     }
 
+    /// Sets the footer.
     pub fn footer(mut self, footer: impl Into<String>) -> Self {
         self.footer = Some(footer.into());
         self

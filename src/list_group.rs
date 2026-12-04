@@ -1,6 +1,7 @@
 use crate::render::Render;
 
 #[derive(Clone, Debug)]
+/// One item of a list group.
 pub struct ListGroupItem {
     text: String,
     active: bool,
@@ -8,16 +9,19 @@ pub struct ListGroupItem {
 }
 
 #[derive(Clone, Debug, Default)]
+/// A bordered flexible list.
 pub struct ListGroup {
     items: Vec<ListGroupItem>,
     flush: bool,
 }
 
 impl ListGroup {
+    /// An empty group.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Adds a plain item.
     pub fn item(mut self, text: impl Into<String>) -> Self {
         self.items.push(ListGroupItem {
             text: text.into(),
@@ -27,6 +31,7 @@ impl ListGroup {
         self
     }
 
+    /// Adds an active item.
     pub fn active(mut self, text: impl Into<String>) -> Self {
         self.items.push(ListGroupItem {
             text: text.into(),
@@ -36,6 +41,7 @@ impl ListGroup {
         self
     }
 
+    /// Adds a disabled item.
     pub fn disabled(mut self, text: impl Into<String>) -> Self {
         self.items.push(ListGroupItem {
             text: text.into(),
@@ -45,6 +51,7 @@ impl ListGroup {
         self
     }
 
+    /// Removes outer borders.
     pub fn flush(mut self, flush: bool) -> Self {
         self.flush = flush;
         self

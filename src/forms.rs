@@ -1,6 +1,7 @@
 use crate::render::Render;
 
 #[derive(Clone, Debug)]
+/// A single-line text input.
 pub struct Input {
     label: String,
     name: String,
@@ -11,6 +12,7 @@ pub struct Input {
 }
 
 impl Input {
+    /// An input with label and placeholder.
     pub fn new(label: impl Into<String>, placeholder: impl Into<String>) -> Self {
         Self {
             label: label.into(),
@@ -22,21 +24,30 @@ impl Input {
         }
     }
 
+    /// Sets the form name.
+    /// Sets the form name.
     pub fn name(mut self, name: impl Into<String>) -> Self {
         self.name = name.into();
         self
     }
 
+    /// Sets the initial value.
     pub fn value(mut self, value: impl Into<String>) -> Self {
         self.value = value.into();
         self
     }
 
+    /// Uses the floating-label style.
+    /// Uses the floating-label style.
     pub fn floating(mut self, floating: bool) -> Self {
         self.floating = floating;
         self
     }
 
+    /// Disables the input.
+    /// Disables the select.
+    /// Disables the checkbox.
+    /// Disables the switch.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
@@ -73,6 +84,7 @@ impl Render for Input {
 }
 
 #[derive(Clone, Debug)]
+/// A dropdown select.
 pub struct Select {
     label: String,
     options: Vec<String>,
@@ -81,6 +93,7 @@ pub struct Select {
 }
 
 impl Select {
+    /// A select with label and options.
     pub fn new(
         label: impl Into<String>,
         options: impl IntoIterator<Item = impl Into<String>>,
@@ -120,6 +133,7 @@ impl Render for Select {
 }
 
 #[derive(Clone, Debug)]
+/// A checkbox input.
 pub struct Checkbox {
     label: String,
     checked: bool,
@@ -128,6 +142,8 @@ pub struct Checkbox {
 }
 
 impl Checkbox {
+    /// A checkbox with the label.
+    /// A switch with the label.
     pub fn new(label: impl Into<String>) -> Self {
         Self {
             label: label.into(),
@@ -137,6 +153,9 @@ impl Checkbox {
         }
     }
 
+    /// Sets the initial state.
+    /// Sets the initial state.
+    /// Sets the initial state.
     pub fn checked(mut self, checked: bool) -> Self {
         self.checked = checked;
         self
@@ -147,6 +166,8 @@ impl Checkbox {
         self
     }
 
+    /// Lays out inline with others.
+    /// Lays out inline with others.
     pub fn inline(mut self, inline: bool) -> Self {
         self.inline = inline;
         self
@@ -170,6 +191,7 @@ impl Render for Checkbox {
 }
 
 #[derive(Clone, Debug)]
+/// A radio option input.
 pub struct Radio {
     group: String,
     value: String,
@@ -220,6 +242,7 @@ impl Render for Radio {
 }
 
 #[derive(Clone, Debug)]
+/// A switch-styled checkbox.
 pub struct Switch {
     label: String,
     checked: bool,
@@ -258,6 +281,7 @@ impl Render for Switch {
 }
 
 #[derive(Clone, Debug)]
+/// A range slider input.
 pub struct Range {
     name: String,
     min: i64,
@@ -266,6 +290,7 @@ pub struct Range {
 }
 
 impl Range {
+    /// A range with the form name.
     pub fn new(name: impl Into<String>) -> Self {
         Self {
             name: name.into(),
@@ -275,12 +300,14 @@ impl Range {
         }
     }
 
+    /// Sets the value range.
     pub fn range(mut self, min: i64, max: i64) -> Self {
         self.min = min;
         self.max = max;
         self
     }
 
+    /// Sets the initial value.
     pub fn value(mut self, value: i64) -> Self {
         self.value = value;
         self

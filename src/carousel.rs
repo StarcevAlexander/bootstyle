@@ -1,15 +1,18 @@
 use crate::render::Render;
 
 #[derive(Clone, Debug, Default)]
+/// A slide carousel.
 pub struct Carousel {
     slides: Vec<String>,
 }
 
 impl Carousel {
+    /// An empty carousel.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Appends a slide.
     pub fn slide(mut self, slide: impl Into<String>) -> Self {
         self.slides.push(slide.into());
         self

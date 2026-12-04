@@ -2,6 +2,7 @@ use crate::color::Color;
 use crate::render::Render;
 
 #[derive(Clone, Debug)]
+/// A small colored counter or label.
 pub struct Badge {
     text: String,
     color: Color,
@@ -9,6 +10,7 @@ pub struct Badge {
 }
 
 impl Badge {
+    /// A badge with text and color.
     pub fn new(text: impl Into<String>, color: Color) -> Self {
         Self {
             text: text.into(),
@@ -17,6 +19,7 @@ impl Badge {
         }
     }
 
+    /// Renders as a rounded pill.
     pub fn pill(mut self, pill: bool) -> Self {
         self.pill = pill;
         self
